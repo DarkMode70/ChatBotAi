@@ -1,0 +1,407 @@
+/* =========================================================
+   MUSEUM 2046 — guide.css
+   The AI guide: a chat bubble fixed in the bottom-right corner
+   of every page, which opens a small chat window (js/guide.js).
+   ========================================================= */
+
+/* ---------- The bubble ---------- */
+.guide-launcher {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+  color: var(--color-night);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(235, 211, 162, 0.4);
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.guide-launcher:hover {
+  transform: translateY(-2px);
+}
+
+.guide-launcher:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* When the window is open, the bubble becomes a round button */
+.guide-launcher.is-open {
+  padding: var(--space-3);
+}
+
+.guide-launcher.is-open .guide-launcher__label {
+  display: none;
+}
+
+/* Out of the way of the Pingu touch buttons */
+.guide-launcher.is-tucked {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(1rem);
+}
+
+/* ---------- The window ---------- */
+.guide-panel {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: calc(clamp(1rem, 2.5vw, 1.75rem) + 4.5rem);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(36rem, calc(100dvh - 8rem));
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.guide-panel[hidden] {
+  display: none;
+}
+
+.guide-panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-abyss);
+}
+
+.guide-panel__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.guide-panel__avatar svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.guide-panel__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-panel__title {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.guide-panel__subtitle {
+  color: var(--color-electric-soft);
+  font-size: var(--text-xs);
+}
+
+.guide-panel__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.guide-panel__icon:hover {
+  border-color: var(--color-line-strong);
+}
+
+/* ---------- The conversation ---------- */
+.guide__log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.guide__message {
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-m);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.guide__message--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background-color: var(--color-electric);
+  color: #04102A;
+}
+
+.guide__message--user .guide__author {
+  color: #0B2457;
+}
+
+.guide__message--guide {
+  align-self: flex-start;
+  border: 1px solid var(--color-line);
+  border-bottom-left-radius: 4px;
+  background-color: var(--color-abyss);
+}
+
+.guide__message--error {
+  border-color: #F28BA8;
+}
+
+.guide__message--action {
+  max-width: 100%;
+  border-color: var(--color-gold);
+}
+
+.guide__author {
+  color: var(--color-grey);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.guide__text p + p,
+.guide__text ul {
+  margin-top: var(--space-2);
+}
+
+.guide__text ul {
+  padding-left: var(--space-5);
+}
+
+.guide__text a {
+  color: var(--color-gold-soft);
+  text-underline-offset: 0.2em;
+}
+
+.guide__text code,
+.guide__tools code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* Which MCP tools answered: the visible proof of the integration */
+.guide__tools {
+  margin-top: var(--space-2);
+  color: var(--color-electric-soft);
+  font-size: var(--text-xs);
+}
+
+.guide__tools code {
+  display: inline-block;
+  margin: 2px 0 0 var(--space-1);
+  padding: 0 6px;
+  border: 1px dashed rgba(141, 181, 255, 0.6);
+  border-radius: var(--radius-s);
+}
+
+/* The idea preview, with the human confirmation */
+.guide__preview {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.guide__preview div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.guide__preview dt {
+  color: var(--color-grey);
+}
+
+.guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.guide__actions .btn {
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.guide__result:not(:empty) {
+  margin-top: var(--space-2);
+  color: var(--color-gold-soft);
+}
+
+.guide__result a {
+  color: var(--color-white);
+}
+
+/* ---------- Suggestions and the question field ---------- */
+.guide__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.guide__suggestions[hidden] {
+  display: none;
+}
+
+.guide__chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.guide__chip:hover {
+  border-color: var(--color-gold);
+}
+
+.guide__chip:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.guide__form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.guide__input {
+  flex: 1;
+  min-height: 2.75rem;
+  max-height: 7.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.4rem;
+  background-color: var(--color-night);
+  color: var(--color-white);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  resize: none;
+}
+
+.guide__input::placeholder {
+  color: var(--color-grey);
+}
+
+.guide__input:disabled {
+  opacity: 0.5;
+}
+
+.guide__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  color: var(--color-night);
+  cursor: pointer;
+}
+
+.guide__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.guide__status {
+  min-height: 1.3em;
+  padding: var(--space-1) var(--space-4) 0;
+  color: var(--color-grey);
+  font-size: var(--text-xs);
+}
+
+.guide__status:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  animation: guide-pulse 900ms ease-in-out infinite alternate;
+}
+
+.guide__note {
+  padding: 0 var(--space-4) var(--space-3);
+  color: var(--color-grey);
+  font-size: 0.75rem;
+}
+
+@keyframes guide-pulse {
+  from { opacity: 0.25; }
+}
+
+/* ---------- Phone: the bubble is a round button, the window almost full screen ---------- */
+@media (max-width: 40rem) {
+  .guide-launcher {
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .guide-launcher__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .guide-panel {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 5rem;
+    width: auto;
+    height: calc(100dvh - 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-launcher {
+    transition: none;
+  }
+
+  .guide-launcher:hover {
+    transform: none;
+  }
+
+  .guide__status:not(:empty)::before {
+    animation: none;
+  }
+}

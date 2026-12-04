@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demandez au musée, le guide IA du MUSEUM 2046</title>
+  <meta name="description" content="Posez vos questions au guide IA du MUSEUM 2046 : œuvres, salles, visites guidées et idées d’inventions pour 2046.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body data-page="chatbot">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="cb-header">
+    <div class="container cb-header__inner">
+      <a class="brand" href="./">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14.5" fill="none" stroke="#D9B26F" stroke-width="1.5"/>
+          <circle cx="16" cy="13.5" r="9" fill="none" stroke="#4C8DFF" stroke-width="1.2"/>
+          <circle cx="16" cy="11.5" r="4" fill="none" stroke="#8DB5FF" stroke-width="1"/>
+          <circle cx="16" cy="10.5" r="1.6" fill="#F3F5FB"/>
+        </svg>
+        <span class="brand__name">Demandez au musée</span>
+      </a>
+      <p class="cb-header__by">Le guide IA du <span lang="en">MUSEUM 2046</span></p>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero cb-hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">Demandez au musée</h1>
+        <p class="page-hero__intro">Le guide IA du <span lang="en">MUSEUM 2046</span> répond à vos questions sur les œuvres, les salles et les visites. Il cherche dans le musée avec ses outils MCP, et il peut préparer votre idée d’invention pour 2046 : c’est vous qui confirmez l’envoi.</p>
+      </div>
+    </section>
+
+    <section class="section cb-chat" aria-label="Conversation avec le guide">
+      <div class="container cb-chat__layout">
+        <!-- js/guide.js puts the guide here (the same file as the museum's chat bubble) -->
+        <div class="cb-chat__guide" data-guide-inline
+          data-sans-serveur="Le guide a besoin de son serveur pour répondre : dans le dossier chatbotAI, lancez « npm start », puis ouvrez http://localhost:3200. La clé d’API reste sur ce serveur, jamais dans la page."
+          data-sans-cle="Le serveur fonctionne, mais il lui manque la clé Google Gemini : LLM_API_KEY dans chatbotAI/.env, ou celle du musée dans museum-2046/mcp-server/.env.">
+          <p class="cb-chat__loading">Le guide arrive…</p>
+          <noscript><p class="cb-chat__loading">Le guide a besoin de JavaScript pour fonctionner.</p></noscript>
+        </div>
+
+        <aside class="cb-about" aria-labelledby="about-title">
+          <h2 class="cb-about__title" id="about-title">Comment le guide répond</h2>
+          <p>Le guide est une IA, Google Gemini, reliée au serveur MCP du musée. Pour chaque question, elle choisit un outil du musée : chercher une œuvre, lire sa fiche, parcourir la frise, préparer une visite. Elle répond ensuite avec ce que l’outil a trouvé, et les outils utilisés s’affichent sous la réponse.</p>
+          <p>Les œuvres de 2006 à 2026 sont réelles ; celles de 2027 à 2046 sont des projections imaginées, et le guide le dit.</p>
+          <p>Le guide peut se tromper : vérifiez sur les fiches des œuvres. N’écrivez aucune information personnelle. La conversation n’est gardée que dans cet onglet.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cb-footer">
+    <div class="container cb-footer__inner">
+      <p>« Demandez au musée », le guide IA du <span lang="en">MUSEUM 2046</span> pour le défi Cyberg « IA qu’à demander » de La Nuit de l’Info 2026.</p>
+      <p>Le même guide est aussi sur chaque page du musée, dans la bulle en bas de l’écran, avec la même clé Gemini.</p>
+    </div>
+  </footer>
+
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+</body>
+</html>

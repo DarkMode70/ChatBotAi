@@ -1,0 +1,1377 @@
+/* =========================================================
+   MUSEUM 2046 — base.css
+   The design system shared by EVERY page:
+   fonts, colours, spacing, buttons, header, footer, labels, modal.
+   Page-specific styles live in home.css and room.css.
+   ========================================================= */
+
+/* ---------- 1. Fonts (stored locally: works offline) ---------- */
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-variable-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 2. Design tokens (CSS variables) ---------- */
+:root {
+  /* Colours */
+  --color-night: #050814;        /* almost-black background */
+  --color-abyss: #0A1126;        /* deep navy for alternate sections */
+  --color-navy: #111A38;         /* raised surfaces (cards, modal) */
+  --color-navy-light: #1A2550;
+  --color-line: rgba(160, 180, 230, 0.16);
+  --color-line-strong: rgba(160, 180, 230, 0.34);
+  --color-electric: #4C8DFF;     /* electric blue accent */
+  --color-electric-soft: #8DB5FF;/* electric blue for small text */
+  --color-gold: #D9B26F;         /* elegant gold highlight */
+  --color-gold-soft: #EBD3A2;
+  --color-white: #F3F5FB;        /* main text */
+  --color-grey: #9AA4BF;         /* secondary text */
+
+  /* Typography */
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Layout */
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 4.5rem;
+
+  /* Shapes: small radius for controls, large radius for big visuals */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 220ms;
+}
+
+/* ---------- 3. Reset and base elements ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-night);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-night);
+}
+
+/* Visible focus for keyboard users (never remove it) */
+main:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Text only read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Aller au contenu" link: appears when a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-gold);
+  color: var(--color-night);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-s);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- 4. Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(var(--space-8), 10vw, var(--space-10));
+}
+
+.section--abyss {
+  background-color: var(--color-abyss);
+}
+
+.section-heading {
+  max-width: 44rem;
+  margin-bottom: clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.section-intro {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--color-grey);
+  max-width: 38rem;
+}
+
+.prose {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+}
+
+/* ---------- 5. Buttons and links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.btn--primary {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-gold-soft);
+}
+
+.btn--ghost {
+  border-color: var(--color-line-strong);
+  color: var(--color-white);
+  background-color: transparent;
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-electric);
+  background-color: rgba(76, 141, 255, 0.1);
+}
+
+/* Wide capitals, used only for the two main entrance buttons */
+.btn--grand {
+  min-height: 3.5rem;
+  padding-inline: var(--space-5);
+  font-stretch: 110%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 30rem) {
+  .btn--grand {
+    font-stretch: 100%;
+    letter-spacing: 0.04em;
+  }
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.text-link {
+  color: var(--color-electric-soft);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.text-link:hover {
+  color: var(--color-white);
+}
+
+/* ---------- 6. Header and navigation ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-height);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+/* Added by JavaScript when the visitor scrolls down */
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+  background-color: rgba(5, 8, 20, 0.88);
+  border-bottom-color: var(--color-line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* When the mobile menu is open: solid background and NO blur.
+   (A blur on the header would trap the fixed menu panel inside it.) */
+.site-header.is-menu-open {
+  background-color: var(--color-night);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand__mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.brand__name {
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 125%;
+  letter-spacing: 0.06em;
+}
+
+.brand__year {
+  font-weight: 300;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-4), 3vw, var(--space-6));
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--duration) var(--ease);
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current] {
+  color: var(--color-white);
+}
+
+/* The game link stands out a little (gold) */
+.site-nav__link--highlight {
+  color: var(--color-gold-soft);
+}
+
+/* Gold line under the current section or page */
+.site-nav__link[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-gold);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-s);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Mobile and tablet navigation (7 links need about 75rem of width) */
+@media (max-width: 75rem) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-6) var(--gutter);
+    background-color: var(--color-night);
+    overflow-y: auto;
+  }
+
+  /* The menu is hidden until the button opens it */
+  .site-nav:not(.is-open) {
+    display: none;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-nav__link {
+    display: block;
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-line);
+    font-size: var(--text-xl);
+    font-stretch: 110%;
+    color: var(--color-white);
+  }
+
+  .site-nav__link[aria-current]::after {
+    left: 0;
+    right: auto;
+    width: 3rem;
+  }
+}
+
+/* ---------- 7. Labels: historical fact or fictional projection ----------
+   Shape + text + colour, so the meaning never depends on colour alone:
+   - historique: solid gold dot, solid border
+   - projection: hollow ring, dashed border                        */
+.type-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.type-label::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.type-label--historique {
+  border-color: rgba(217, 178, 111, 0.55);
+  color: var(--color-gold-soft);
+}
+
+.type-label--historique::before {
+  background-color: var(--color-gold);
+}
+
+.type-label--projection {
+  border-style: dashed;
+  border-color: rgba(141, 181, 255, 0.7);
+  color: var(--color-electric-soft);
+}
+
+.type-label--projection::before {
+  border: 2px solid var(--color-electric-soft);
+}
+
+.room-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-grey);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.room-label::before {
+  content: "";
+  width: 0.75rem;
+  height: 2px;
+  background-color: var(--room-color, var(--color-electric));
+}
+
+/* ---------- 8. Generated artworks (see js/visuals.js) ---------- */
+.artwork {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-abyss);
+}
+
+.artwork svg,
+.artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Real photos: dark background while loading */
+.artwork img {
+  background-color: var(--color-abyss);
+}
+
+/* Label on photos that do not show the achievement itself.
+   Dashed border = inspiration for a fiction, like the "projection" label. */
+.artwork .photo-chip {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(243, 245, 251, 0.5);
+  border-radius: 999px;
+  background-color: rgba(5, 8, 20, 0.78);
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.artwork .photo-chip--inspiration {
+  border-style: dashed;
+  border-color: rgba(141, 181, 255, 0.85);
+  color: var(--color-electric-soft);
+}
+
+/* A whole photo on a blurred, darkened copy of itself (used in the fiche) */
+.artwork--framed::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  background-image: var(--photo);
+  background-position: center;
+  background-size: cover;
+  filter: blur(28px) brightness(0.45);
+}
+
+.artwork--framed > * {
+  position: relative;
+  z-index: 1;
+}
+
+.artwork--framed img {
+  object-fit: contain;
+  background-color: transparent;
+}
+
+/* ---------- 9. Exhibit detail modal (la fiche) ---------- */
+.fiche {
+  width: min(64rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-l);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.fiche::backdrop {
+  background-color: rgba(3, 5, 12, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.fiche[open] {
+  animation: fiche-open 260ms var(--ease);
+}
+
+@keyframes fiche-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fiche__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  max-height: calc(100vh - 2rem);
+}
+
+.fiche__visual {
+  min-height: 100%;
+  border-right: 1px solid var(--color-line);
+}
+
+.fiche__content {
+  position: relative;
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  overflow-y: auto;
+}
+
+.fiche__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-s);
+  background-color: var(--color-navy);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fiche__close:hover {
+  border-color: var(--color-white);
+}
+
+.fiche__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-right: 7rem; /* leaves room for the close button */
+}
+
+.fiche__year {
+  margin-top: var(--space-5);
+  font-size: var(--text-3xl);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--room-color, var(--color-gold));
+}
+
+.fiche__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 105%;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.fiche__summary {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-white);
+}
+
+.fiche__sections {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.fiche__sections dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--room-color, var(--color-gold));
+}
+
+.fiche__sections dd {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-white);
+}
+
+.fiche__notice {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed rgba(141, 181, 255, 0.6);
+  border-radius: var(--radius-m);
+  color: var(--color-electric-soft);
+  font-size: var(--text-sm);
+}
+
+.fiche__source {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.fiche__source strong {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.fiche__credit {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-grey);
+}
+
+.fiche__credit a {
+  color: var(--color-electric-soft);
+  text-underline-offset: 0.2em;
+}
+
+.fiche__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 52rem) {
+  .fiche__layout {
+    grid-template-columns: 1fr;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+
+  .fiche__visual {
+    height: 12rem;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .fiche__content {
+    overflow: visible;
+  }
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+  padding-block: var(--space-8) var(--space-6);
+  border-top: 1px solid var(--color-line);
+  background-color: var(--color-night);
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.site-footer__slogan {
+  margin-top: var(--space-4);
+  max-width: 22rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-white);
+}
+
+.site-footer__heading {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.site-footer__links {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.site-footer__links a {
+  color: var(--color-grey);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 52rem) {
+  .site-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Error message (shown when data files are missing) ---------- */
+.error-message {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid rgba(239, 143, 174, 0.6);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+}
+
+/* ---------- 12. Exhibit cards (rooms, collection, timeline) ---------- */
+.exhibits-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+.legend {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 30rem;
+}
+
+.legend div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.legend-chip {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border: 1px dashed rgba(141, 181, 255, 0.85);
+  border-radius: 999px;
+  color: var(--color-electric-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.legend dd {
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.exhibits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+}
+
+.exhibit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+  overflow: hidden;
+  transition: border-color var(--duration) var(--ease);
+}
+
+/* Projections get a dashed frame: a second clue, besides the label */
+.exhibit--projection {
+  border-style: dashed;
+  border-color: rgba(141, 181, 255, 0.45);
+}
+
+.exhibit:hover {
+  border-color: var(--room-color);
+}
+
+.exhibit:focus-within {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.exhibit__art {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.exhibit__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-5);
+}
+
+.exhibit__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.exhibit__year {
+  font-size: var(--text-2xl);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--room-color);
+}
+
+.exhibit__title {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The title is a button; its ::after makes the whole card clickable */
+.exhibit__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exhibit__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.exhibit__button:focus-visible {
+  outline: none;
+}
+
+.exhibit:hover .exhibit__button {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.exhibit__summary {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-grey);
+}
+
+.exhibit__cta {
+  margin-top: auto;
+  padding-top: var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.exhibit__cta::after {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  margin-left: var(--space-3);
+  vertical-align: middle;
+  background-color: var(--room-color);
+  transition: width var(--duration) var(--ease);
+}
+
+.exhibit:hover .exhibit__cta::after {
+  width: 2.5rem;
+}
+
+.exhibit__room {
+  margin-top: var(--space-2);
+}
+
+/* ---------- 12b. Timeline lists: two periods (home and frise) ---------- */
+.periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.period__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-line-strong);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.period__years {
+  font-size: var(--text-lg);
+  font-weight: 300;
+  font-stretch: 125%;
+  color: var(--color-grey);
+}
+
+.milestone {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-4) var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.milestone:hover {
+  background-color: rgba(26, 37, 80, 0.55);
+}
+
+.milestone__year {
+  font-size: var(--text-lg);
+  font-weight: 300;
+  font-stretch: 125%;
+  line-height: 1.3;
+  color: var(--color-gold);
+}
+
+.period--projection .milestone__year {
+  color: var(--color-electric-soft);
+}
+
+.milestone__title {
+  display: block;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.milestone:hover .milestone__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.milestone .room-label {
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 52rem) {
+  .periods {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 13. Favorites ---------- */
+.heart-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.is-favorite .heart-icon {
+  fill: var(--color-gold);
+  stroke: var(--color-gold);
+}
+
+/* Heart button in the corner of a card (above the clickable card) */
+.fav-button--icon {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background-color: rgba(5, 8, 20, 0.72);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.fav-button--icon:hover,
+.fav-button--icon.is-favorite {
+  border-color: var(--color-gold);
+}
+
+.fav-button--icon .fav-button__text {
+  display: none;
+}
+
+/* Heart button with text (in the fiche and the guided tour) */
+.fav-button--text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-s);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.fav-button--text:hover,
+.fav-button--text.is-favorite {
+  border-color: var(--color-gold);
+}
+
+.site-nav__fav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.35rem;
+  border-radius: 999px;
+  background-color: var(--color-navy-light);
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+/* ---------- 14. Page introduction (frise, visite, collection...) ---------- */
+.page-hero {
+  padding-top: calc(var(--header-height) + var(--space-7));
+  padding-bottom: clamp(var(--space-6), 5vw, var(--space-7));
+  border-bottom: 1px solid var(--color-line);
+  background:
+    radial-gradient(ellipse 50% 80% at 88% 0%, rgba(76, 141, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-abyss) 100%);
+}
+
+.page-hero__title {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.page-hero__intro {
+  margin-top: var(--space-4);
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--color-grey);
+}
+
+/* ---------- 15. Forms ---------- */
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field__hint {
+  font-size: var(--text-xs);
+  color: var(--color-grey);
+}
+
+.input,
+.select {
+  height: 3rem;
+  line-height: 1.2;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-s);
+  background-color: var(--color-night);
+  color: var(--color-white);
+  font: inherit;
+  font-size: var(--text-base);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #7D87A3;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--color-electric);
+}
+
+.select {
+  appearance: none;
+  padding-right: var(--space-7);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F3F5FB' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+.textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: #F28BA8;
+}
+
+.field__error {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #F7B3C6;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+/* Chips: radio buttons that look like pills */
+.choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choices__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-grey);
+  cursor: pointer;
+}
+
+.choice input:checked + span {
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-night);
+  font-weight: 700;
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 16. Empty states ---------- */
+.empty-state {
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-l);
+}
+
+.empty-state__title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 105%;
+}
+
+.empty-state p {
+  margin-top: var(--space-3);
+  max-width: 36rem;
+  color: var(--color-grey);
+}
+
+.empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* ---------- 11. Reduced motion: respect the visitor's settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

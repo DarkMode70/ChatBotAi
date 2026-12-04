@@ -1,0 +1,108 @@
+/* =========================================================
+   LE CHATBOT DU MUSÉE, version autonome — la page
+   Everything else comes from the museum: base.css (colours, fonts,
+   buttons) and guide.css (the guide itself), the same files as in
+   museum-2046/css/.
+   ========================================================= */
+
+.cb-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--header-height);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cb-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.cb-header__by {
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+}
+
+.cb-hero {
+  padding-bottom: var(--space-6);
+}
+
+.cb-chat.section {
+  padding-top: var(--space-6);
+}
+
+/* The conversation takes the room; the explanation sits beside it */
+.cb-chat__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* The guide's panel, in the page instead of a bubble (see js/guide.js) */
+.guide-panel.guide-panel--inline {
+  position: static;
+  width: 100%;
+  height: min(42rem, calc(100dvh - 10rem));
+  min-height: 26rem;
+  box-shadow: none;
+}
+
+.cb-chat__loading {
+  padding: var(--space-5);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+  color: var(--color-grey);
+}
+
+.cb-about {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.cb-about__title {
+  color: var(--color-white);
+  font-size: var(--text-lg);
+}
+
+.cb-footer {
+  padding-block: var(--space-7);
+  border-top: 1px solid var(--color-line);
+  background-color: var(--color-abyss);
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+}
+
+.cb-footer__inner {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 52rem;
+}
+
+@media (max-width: 56rem) {
+  .cb-chat__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-panel.guide-panel--inline {
+    height: min(38rem, calc(100dvh - 6rem));
+  }
+}
+
+@media (max-width: 30rem) {
+  .cb-header__by {
+    display: none;
+  }
+}

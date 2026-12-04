@@ -1,0 +1,25 @@
+{
+  "name": "chatbot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Le guide IA du MUSEUM 2046 (« Demandez au musée ») sur sa propre page : le même guide que la bulle du musée, avec la même clé Gemini.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --disable-warning=ExperimentalWarning dist/src/serveur.js",
+    "test": "npm run build && node --disable-warning=ExperimentalWarning --test --test-concurrency=1 dist/test/chatbot.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "7.0.2"
+  }
+}
